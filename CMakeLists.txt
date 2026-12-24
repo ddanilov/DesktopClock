@@ -22,6 +22,12 @@ qt_add_executable(${PROJECT_NAME} WIN32
     src/Main.cpp
 )
 
+if(WIN32)
+    enable_language(RC)
+    configure_file(resources/icons/app.rc.in app.rc @ONLY)
+    target_sources(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/app.rc")
+endif()
+
 qt_add_qml_module(${PROJECT_NAME}
     URI DesktopClockQml
     SOURCES
