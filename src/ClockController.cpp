@@ -32,6 +32,16 @@ qreal ClockController::secondAngle() const
   return m_second_angle;
 }
 
+const QString& ClockController::timeZoneInfo1() const
+{
+  return m_time_zone_info1;
+}
+
+const QString& ClockController::timeZoneInfo2() const
+{
+  return m_time_zone_info2;
+}
+
 void ClockController::start()
 {
   refreshClockAndReschedule();
@@ -66,10 +76,29 @@ void ClockController::updateClockAngles()
 void ClockController::refreshClockAndReschedule()
 {
   updateClockAngles();
+  updateTimeZoneInfo();
   scheduleNextClockUpdate();
 }
 
 void ClockController::scheduleNextClockUpdate()
 {
   m_clock_timer.start(std::chrono::seconds{1} - std::chrono::milliseconds{QTime::currentTime().msec()});
+}
+
+void ClockController::updateTimeZoneInfo()
+{
+  const auto time_zone = QTimeZone::systemTimeZone();
+  const auto time_type = time_zone.isDaylightTime(QDateTime::currentDateTime()) ? QTimeZone::DaylightTime : QTimeZone::StandardTime;
+
+  if (time_zone == m_time_zone && time_type == m_time_type) { return; }
+
+  m_time_zone = time_zone;
+  m_time_type = time_type;
+
+  const auto zone_id = QString::fromUtf8(QTimeZone::systemTimeZoneId());
+  const auto utc_offset = m_time_zone.displayName(m_time_type, QTimeZone::OffsetName);
+  m_time_zone_info1 = QString("%1 %2").arg(zone_id, utc_offset);
+  m_time_zone_info2 = m_time_zone.displayName(m_time_type);
+
+  emit timeZoneInfoChanged();
 }
