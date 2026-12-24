@@ -9,6 +9,14 @@ Window {
     height: 500
     minimumWidth: 100
     minimumHeight: 100
+    color: "transparent"
+    flags: Qt.WindowStaysOnTopHint |
+           Qt.Window |
+           Qt.WindowTitleHint |
+           Qt.WindowSystemMenuHint |
+           Qt.WindowMinimizeButtonHint |
+           Qt.WindowMaximizeButtonHint |
+           Qt.WindowCloseButtonHint
 
     title: "Desktop Clock"
 
