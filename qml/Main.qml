@@ -18,7 +18,7 @@ Window {
            Qt.WindowMaximizeButtonHint |
            Qt.WindowCloseButtonHint
 
-    title: "Desktop Clock"
+    title: clockController.timeZoneInfo1
 
     visible: true
 
@@ -47,5 +47,23 @@ Window {
         hourAngle: clockController.hourAngle
         minuteAngle: clockController.minuteAngle
         secondAngle: clockController.secondAngle
+    }
+
+    HoverHandler {
+        id: hoverHandler
+    }
+
+    TimeZoneInfo {
+        visible: hoverHandler.hovered
+        anchors.top: parent.top
+        zoneInfo: clockController.timeZoneInfo1
+        heightScale: parent.height
+    }
+
+    TimeZoneInfo {
+        visible: hoverHandler.hovered
+        anchors.bottom: parent.bottom
+        zoneInfo: clockController.timeZoneInfo2
+        heightScale: parent.height
     }
 }
