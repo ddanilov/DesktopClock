@@ -11,7 +11,8 @@
      id="defs1" />
   <polygon
      points="258,145 262,260 238,260 242,145"
-     stroke="#000000"
+     fill="#d7ff8a"
+     stroke="#0c0f0d"
      stroke-width="1.5"
      stroke-linejoin="round"
      id="polygon1" />
