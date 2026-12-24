@@ -1,0 +1,27 @@
+name: win64_msvc2022_64
+
+on: [push]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      BUILD_DIR: build
+      BUILD_TYPE: Release
+    steps:
+    - name: checkout
+      uses: actions/checkout@v7
+    - name: install qt
+      uses: jurplel/install-qt-action@v4
+      with:
+          version: 6.8.3
+          arch: win64_msvc2022_64
+          cache: true
+    - name: make build dir
+      run: mkdir ${{ env.BUILD_DIR }}
+    - name: configure
+      working-directory: ${{ env.BUILD_DIR }}
+      run: cmake .. -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+    - name: build
+      working-directory: ${{ env.BUILD_DIR }}
+      run: cmake --build . --target package
