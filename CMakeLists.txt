@@ -35,6 +35,7 @@ qt_add_qml_module(${PROJECT_NAME}
         resources/clock/hour.svg
         resources/clock/minute.svg
         resources/clock/second.svg
+        resources/icons/app.svg
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)
