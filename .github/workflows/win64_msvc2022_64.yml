@@ -20,8 +20,6 @@ jobs:
     - name: make build dir
       run: mkdir ${{ env.BUILD_DIR }}
     - name: configure
-      working-directory: ${{ env.BUILD_DIR }}
-      run: cmake .. -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+      run: cmake -S . -B ${{ env.BUILD_DIR }}
     - name: build
-      working-directory: ${{ env.BUILD_DIR }}
-      run: cmake --build . --target package
+      run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }}
