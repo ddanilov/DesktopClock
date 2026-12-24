@@ -13,9 +13,11 @@ Window {
 
     visible: true
 
-    Text {
+    AnalogClock {
         anchors.centerIn: parent
-        text: "Desktop Clock"
-        font.pixelSize: 32
+
+        hourAngle: 300
+        minuteAngle: 50
+        secondAngle: 180
     }
 }
