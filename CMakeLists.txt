@@ -24,6 +24,9 @@ qt_add_executable(${PROJECT_NAME} WIN32
 
 qt_add_qml_module(${PROJECT_NAME}
     URI DesktopClockQml
+    SOURCES
+        src/ClockController.h
+        src/ClockController.cpp
     QML_FILES
         qml/AnalogClock.qml
         qml/Main.qml
@@ -33,6 +36,8 @@ qt_add_qml_module(${PROJECT_NAME}
         resources/clock/minute.svg
         resources/clock/second.svg
 )
+
+target_include_directories(${PROJECT_NAME} PRIVATE src)
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE

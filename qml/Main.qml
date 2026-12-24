@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import QtQuick
+import DesktopClockQml
 
 Window {
     width: 500
@@ -13,11 +14,30 @@ Window {
 
     visible: true
 
+    onVisibilityChanged: visibility => {
+        switch (visibility) {
+        case Window.AutomaticVisibility:
+        case Window.Windowed:
+        case Window.Maximized:
+        case Window.FullScreen:
+            clockController.start();
+            break;
+        case Window.Hidden:
+        case Window.Minimized:
+            clockController.stop();
+            break;
+        }
+    }
+
+    ClockController {
+        id: clockController
+    }
+
     AnalogClock {
         anchors.centerIn: parent
 
-        hourAngle: 300
-        minuteAngle: 50
-        secondAngle: 180
+        hourAngle: clockController.hourAngle
+        minuteAngle: clockController.minuteAngle
+        secondAngle: clockController.secondAngle
     }
 }
