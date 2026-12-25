@@ -1,3 +1,13 @@
+# Desktop Clock
+
+Analog desktop clock.
+
+* hover the mouse over the clock to display the current time zone.
+* the window always stays on top of other windows.
+* window position, size and screen are saved on close and restored on the next start.
+
+![](DesktopClock.png)
+
 ## License
 
 This program is free software: you can redistribute it and/or modify
