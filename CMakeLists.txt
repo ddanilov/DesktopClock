@@ -33,6 +33,8 @@ qt_add_qml_module(${PROJECT_NAME}
     SOURCES
         src/ClockController.h
         src/ClockController.cpp
+        src/ClockSettings.h
+        src/ClockSettings.cpp
     QML_FILES
         qml/AnalogClock.qml
         qml/Main.qml

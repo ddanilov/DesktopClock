@@ -5,6 +5,8 @@ import QtQuick
 import DesktopClockQml
 
 Window {
+    id: root
+
     width: 500
     height: 500
     minimumWidth: 100
@@ -20,7 +22,11 @@ Window {
 
     title: clockController.timeZoneInfo1
 
-    visible: true
+    Component.onCompleted: {
+        ClockSettings.restoreGeometry(root);
+        visible = true;
+    }
+    onClosing: ClockSettings.saveGeometry(root)
 
     onVisibilityChanged: visibility => {
         switch (visibility) {
