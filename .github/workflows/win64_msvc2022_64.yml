@@ -20,6 +20,6 @@ jobs:
     - name: make build dir
       run: mkdir ${{ env.BUILD_DIR }}
     - name: configure
-      run: cmake -S . -B ${{ env.BUILD_DIR }}
+      run: cmake -S . -B ${{ env.BUILD_DIR }} -DWITH_DEPLOY_SCRIPT=ON
     - name: build
-      run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }}
+      run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }} --target package

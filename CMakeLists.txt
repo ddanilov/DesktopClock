@@ -9,6 +9,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(WITH_DEPLOY_SCRIPT "Enable Qt deploy script." OFF)
+
 set(QT_BASE_VERSION 6.8)
 find_package(Qt6 ${QT_BASE_VERSION} REQUIRED COMPONENTS
     Quick
@@ -26,6 +28,7 @@ if(WIN32)
     enable_language(RC)
     configure_file(resources/icons/app.rc.in app.rc @ONLY)
     target_sources(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/app.rc")
+    set(CMAKE_INSTALL_DOCDIR ".")
 endif()
 
 qt_add_qml_module(${PROJECT_NAME}
@@ -54,3 +57,29 @@ target_link_libraries(${PROJECT_NAME}
         Qt6::Quick
         Qt6::Svg
 )
+
+install(TARGETS ${PROJECT_NAME})
+install(FILES
+    "${PROJECT_SOURCE_DIR}/README.md"
+    "${PROJECT_SOURCE_DIR}/LICENSE"
+    TYPE DOC
+)
+
+if(WITH_DEPLOY_SCRIPT)
+    qt_generate_deploy_qml_app_script(
+        TARGET ${PROJECT_NAME}
+        OUTPUT_SCRIPT deploy_script
+        NO_UNSUPPORTED_PLATFORM_ERROR
+    )
+    install(SCRIPT "${deploy_script}")
+
+    if(WIN32)
+        set(CPACK_GENERATOR "ZIP;NSIS")
+        set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE")
+        set(CPACK_PACKAGE_INSTALL_DIRECTORY ${PROJECT_NAME})
+        set(CPACK_PACKAGE_EXECUTABLES "${PROJECT_NAME}" "${PROJECT_NAME}")
+        set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
+        set(CPACK_NSIS_MANIFEST_DPI_AWARE ON)
+    endif()
+    include(CPack)
+endif()
