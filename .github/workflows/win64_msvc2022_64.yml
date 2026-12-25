@@ -23,3 +23,8 @@ jobs:
       run: cmake -S . -B ${{ env.BUILD_DIR }} -DWITH_DEPLOY_SCRIPT=ON
     - name: build
       run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }} --target package
+    - name: upload artefacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: packages
+        path: ${{ env.BUILD_DIR }}/DesktopClock-*
