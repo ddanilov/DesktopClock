@@ -2,6 +2,9 @@ name: win64_msvc2022_64
 
 on: [push]
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -30,3 +33,10 @@ jobs:
       with:
         name: packages
         path: ${{ env.BUILD_DIR }}/DesktopClock-*
+    - name: release
+      uses: softprops/action-gh-release@v3
+      if: github.ref_type == 'tag'
+      with:
+        tag_name: ${{ github.ref_name }}
+        name: ${{ github.ref_name }}
+        files: ${{ env.BUILD_DIR }}/DesktopClock-*
