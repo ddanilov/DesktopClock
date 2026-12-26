@@ -7,6 +7,7 @@
 #include <QScreen>
 #include <QSettings>
 #include <QString>
+#include <QTimeZone>
 #include <QWindow>
 
 #include <algorithm>
@@ -23,6 +24,11 @@ QScreen* findScreen(const QString& name)
     if (it != screens.cend()) { return *it; }
   }
   return QGuiApplication::primaryScreen();
+}
+
+QString timeZoneGroup()
+{
+  return QString("TimeZone/%1").arg(QString::fromUtf8(QTimeZone::systemTimeZoneId()));
 }
 } // namespace
 
@@ -50,18 +56,21 @@ void ClockSettings::saveGeometry(const QWindow* window)
   };
 
   QSettings settings;
+  settings.beginGroup(timeZoneGroup());
   settings.setValue(WINDOW_SHIFT, window_shift);
   settings.setValue(WINDOW_SIZE, window_geometry.size());
   settings.setValue(WINDOW_ANCHOR_RIGHT, anchor_right);
   settings.setValue(WINDOW_ANCHOR_BOTTOM, anchor_bottom);
   settings.setValue(WINDOW_SCREEN_NAME, screen->name());
+  settings.endGroup();
 }
 
 void ClockSettings::restoreGeometry(QWindow* window)
 {
   if (window == nullptr) { return; }
 
-  const QSettings settings;
+  QSettings settings;
+  settings.beginGroup(timeZoneGroup());
   if (!settings.contains(WINDOW_SHIFT) || !settings.contains(WINDOW_SIZE) ||
       !settings.contains(WINDOW_ANCHOR_RIGHT) || !settings.contains(WINDOW_ANCHOR_BOTTOM) ||
       !settings.contains(WINDOW_SCREEN_NAME))
