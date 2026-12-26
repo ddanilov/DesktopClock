@@ -29,18 +29,10 @@ Window {
     onClosing: ClockSettings.saveGeometry(root)
 
     onVisibilityChanged: visibility => {
-        switch (visibility) {
-        case Window.AutomaticVisibility:
-        case Window.Windowed:
-        case Window.Maximized:
-        case Window.FullScreen:
-            clockController.start();
-            break;
-        case Window.Hidden:
-        case Window.Minimized:
+        if (visibility === Window.Hidden || visibility === Window.Minimized)
             clockController.stop();
-            break;
-        }
+        else
+            clockController.start();
     }
 
     ClockController {
