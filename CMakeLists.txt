@@ -31,6 +31,10 @@ if(WIN32)
     set(CMAKE_INSTALL_DOCDIR ".")
 endif()
 
+set_source_files_properties(icons/hicolor/scalable/apps/DesktopClock.svg
+    PROPERTIES QT_RESOURCE_ALIAS resources/icons/app.svg
+)
+
 qt_add_qml_module(${PROJECT_NAME}
     URI DesktopClockQml
     SOURCES
@@ -47,7 +51,7 @@ qt_add_qml_module(${PROJECT_NAME}
         resources/clock/hour.svg
         resources/clock/minute.svg
         resources/clock/second.svg
-        resources/icons/app.svg
+        icons/hicolor/scalable/apps/DesktopClock.svg
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)
@@ -59,6 +63,11 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 install(TARGETS ${PROJECT_NAME})
+
+if(UNIX AND NOT APPLE)
+    install(DIRECTORY "applications" TYPE DATA)
+    install(DIRECTORY "icons" TYPE DATA)
+endif()
 
 if(WITH_DEPLOY_SCRIPT)
     install(FILES
