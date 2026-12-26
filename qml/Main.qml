@@ -7,6 +7,8 @@ import DesktopClockQml
 Window {
     id: root
 
+    property bool tray: false
+
     width: 500
     height: 500
     minimumWidth: 100

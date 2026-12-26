@@ -15,6 +15,7 @@ set(QT_BASE_VERSION 6.8)
 find_package(Qt6 ${QT_BASE_VERSION} REQUIRED COMPONENTS
     Quick
     Svg
+    Widgets
 )
 message(STATUS "Using Qt ${Qt6_VERSION} from ${Qt6_DIR}")
 
@@ -60,6 +61,7 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE
         Qt6::Quick
         Qt6::Svg
+        Qt6::Widgets
 )
 
 install(TARGETS ${PROJECT_NAME})
