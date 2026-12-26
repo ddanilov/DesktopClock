@@ -26,7 +26,7 @@ Window {
 
     Component.onCompleted: {
         ClockSettings.restoreGeometry(root);
-        visible = true;
+        visible = !tray;
     }
     onClosing: ClockSettings.saveGeometry(root)
 
@@ -39,6 +39,14 @@ Window {
 
     ClockController {
         id: clockController
+    }
+
+    TrayIcon {
+        id: trayIcon
+
+        window: root
+        tooltip: clockController.timeZoneInfo1
+        visible: root.tray
     }
 
     AnalogClock {

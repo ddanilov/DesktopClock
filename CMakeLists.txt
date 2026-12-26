@@ -47,6 +47,7 @@ qt_add_qml_module(${PROJECT_NAME}
         qml/AnalogClock.qml
         qml/Main.qml
         qml/TimeZoneInfo.qml
+        qml/TrayIcon.qml
     RESOURCES
         resources/clock/dial.svg
         resources/clock/hour.svg
