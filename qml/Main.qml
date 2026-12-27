@@ -15,12 +15,13 @@ Window {
     minimumHeight: 100
     color: "transparent"
     flags: Qt.WindowStaysOnTopHint |
-           Qt.Window |
-           Qt.WindowTitleHint |
-           Qt.WindowSystemMenuHint |
-           Qt.WindowMinimizeButtonHint |
-           Qt.WindowMaximizeButtonHint |
-           Qt.WindowCloseButtonHint
+           (tray ? (Qt.Tool | Qt.FramelessWindowHint) :
+                   (Qt.Window |
+                    Qt.WindowTitleHint |
+                    Qt.WindowSystemMenuHint |
+                    Qt.WindowMinimizeButtonHint |
+                    Qt.WindowMaximizeButtonHint |
+                    Qt.WindowCloseButtonHint))
 
     title: clockController.timeZoneInfo1
 
