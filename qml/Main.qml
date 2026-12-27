@@ -85,4 +85,88 @@ Window {
         preventStealing: false
         onPressed: root.startSystemMove()
     }
+
+    component ResizeHandle: MouseArea {
+        required property int edges
+        property int cursor: Qt.ArrowCursor
+        readonly property int resizeMargin: 8
+
+        z: 2
+        hoverEnabled: true
+        cursorShape: cursor
+        visible: root.tray
+        onPressed: root.startSystemResize(edges)
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#ff7a1a"
+            opacity: 0.75
+            visible: parent.containsMouse
+        }
+    }
+
+    ResizeHandle {
+        edges: Qt.LeftEdge
+        cursor: Qt.SizeHorCursor
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.RightEdge
+        cursor: Qt.SizeHorCursor
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.TopEdge
+        cursor: Qt.SizeVerCursor
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.BottomEdge
+        cursor: Qt.SizeVerCursor
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.TopEdge | Qt.LeftEdge
+        cursor: Qt.SizeFDiagCursor
+        anchors.left: parent.left
+        anchors.top: parent.top
+        width: resizeMargin
+        height: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.TopEdge | Qt.RightEdge
+        cursor: Qt.SizeBDiagCursor
+        anchors.right: parent.right
+        anchors.top: parent.top
+        width: resizeMargin
+        height: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.BottomEdge | Qt.LeftEdge
+        cursor: Qt.SizeBDiagCursor
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        width: resizeMargin
+        height: resizeMargin
+    }
+    ResizeHandle {
+        edges: Qt.BottomEdge | Qt.RightEdge
+        cursor: Qt.SizeFDiagCursor
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: resizeMargin
+        height: resizeMargin
+    }
 }
