@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop Clock (system tray)
+Icon=DesktopClock
+Exec=DesktopClock --tray
+Terminal=false
+Categories=Utility;Clock;
