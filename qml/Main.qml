@@ -74,4 +74,14 @@ Window {
         zoneInfo: clockController.timeZoneInfo2
         heightScale: parent.height
     }
+
+    MouseArea {
+        anchors.fill: parent
+        z: 0.5
+        visible: root.tray
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.SizeAllCursor
+        preventStealing: false
+        onPressed: root.startSystemMove()
+    }
 }
