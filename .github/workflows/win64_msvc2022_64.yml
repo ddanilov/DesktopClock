@@ -22,12 +22,10 @@ jobs:
           cache: true
     - name: install nsis
       uses: nsis-dev/setup-nsis@v1
-    - name: make build dir
-      run: mkdir ${{ env.BUILD_DIR }}
     - name: configure
-      run: cmake -S . -B ${{ env.BUILD_DIR }} -DWITH_DEPLOY_SCRIPT=ON
+      run: cmake -S . -B ${{ env.BUILD_DIR }} -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DWITH_DEPLOY_SCRIPT=ON
     - name: build
-      run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }} --target package
+      run: cmake --build ${{ env.BUILD_DIR }} --target package
     - name: upload artefacts
       uses: actions/upload-artifact@v7
       with:
