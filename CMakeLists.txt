@@ -93,6 +93,12 @@ if(WITH_DEPLOY_SCRIPT)
         set(CPACK_PACKAGE_EXECUTABLES "${PROJECT_NAME}" "${PROJECT_NAME}")
         set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
         set(CPACK_NSIS_MANIFEST_DPI_AWARE ON)
+        set(CPACK_NSIS_CREATE_ICONS_EXTRA
+            "CreateShortCut '$SMPROGRAMS\\\\$STARTMENU_FOLDER\\\\${PROJECT_NAME} (system tray).lnk' '$INSTDIR\\\\bin\\\\${PROJECT_NAME}.exe' '--tray'"
+        )
+        set(CPACK_NSIS_DELETE_ICONS_EXTRA
+            "Delete '$SMPROGRAMS\\\\$START_MENU\\\\${PROJECT_NAME} (system tray).lnk'"
+        )
     endif()
     include(CPack)
 endif()
